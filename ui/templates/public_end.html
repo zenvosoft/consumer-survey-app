@@ -1,0 +1,3 @@
+{{define "content"}}
+<div class="ask"><h1>{{.D.Survey.Title}}</h1>{{if .D.Again}}<p class="card">You have already answered on this device. Thank you.</p>{{else}}<p class="card">This survey has ended. Thank you for your interest.</p>{{end}}<p><a href="/r">See or erase my answers</a></p></div>
+{{end}}

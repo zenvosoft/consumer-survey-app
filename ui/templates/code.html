@@ -1,0 +1,3 @@
+{{define "content"}}
+<div class="ask"><h1>Your answers</h1><form method="get" action="/r" class="card">{{formerror .D}}<p>Enter the code that you got at the end of the survey. You can then see your answers and erase them.</p>{{input .D "code" "Code, 20 digits" "text" "required" "maxlength=60" "inputmode=numeric" "autocomplete=off"}}<button type="submit">Show my answers</button></form></div>
+{{end}}

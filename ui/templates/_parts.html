@@ -1,0 +1,5 @@
+{{define "state"}}{{badge .StateKind .StateText}}{{end}}
+
+{{define "surveys"}}<div class="table-wrap"><table><thead><tr><th>Survey</th><th>Product</th><th>State</th><th class="num">Complete</th><th>Goal</th><th class="num">Today</th><th>Last answer</th></tr></thead><tbody>{{range .}}<tr><td><a href="/surveys/{{.Survey.ID}}">{{.Survey.Title}}</a></td><td>{{.Survey.Product}}</td><td>{{template "state" .Survey}}</td><td class="num">{{.Complete}}</td><td>{{if .Survey.Goal}}<div class="meter" title="{{.Percent}}%"><span style="width:{{.Percent}}%"></span></div><small>{{.Percent}}% of {{.Survey.Goal}}</small>{{else}}–{{end}}</td><td class="num">{{.Today}}</td><td>{{if .Last.IsZero}}–{{else}}{{datetime .Last}}{{end}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No surveys found.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "way"}}{{if .Interviewer}}{{.Interviewer}}{{else}}Public page{{end}}{{end}}

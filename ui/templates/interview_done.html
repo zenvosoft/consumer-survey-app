@@ -1,0 +1,8 @@
+{{define "content"}}{{$r := .D.Response}}
+<h1>Interview saved</h1>
+{{if eq $r.Status "complete"}}<section class="card"><p class="prose">{{.D.Survey.Thanks}}</p><p>Tell the person: with this code you can see and erase your answers, on the page <strong>/r</strong> of this address.</p><p class="code">{{$r.Code}}</p></section>
+{{else if eq $r.Status "screened"}}<p class="notice">This person is not in the target group. The answers were not kept, only counted. Thank the person and go on.</p>
+{{else if eq $r.Status "full"}}<p class="notice">Enough people of this group have already answered. The answers were not kept, only counted. Thank the person and look for another group.</p>
+{{else}}<p class="notice">These answers were erased.</p>{{end}}
+<p>{{if .D.Survey.Running}}<a class="button" href="/surveys/{{.D.Survey.ID}}/interview?place={{$r.Place}}">Next interview</a>{{end}} <a class="button ghost" href="/surveys/{{.D.Survey.ID}}">Back to the survey</a></p>
+{{end}}

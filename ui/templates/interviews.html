@@ -1,0 +1,4 @@
+{{define "content"}}
+<h1>My interviews</h1><p>{{.D.Count}} in the last 24 hours. If a person lost the code, give it out again from here.</p>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Survey</th><th>Place</th><th>Sample</th><th>State</th><th>Code of the person</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/interviews/{{.Response.ID}}">{{datetime .Response.CreatedAt}}</a></td><td>{{.Survey.Title}}</td><td>{{.Response.Place}}</td><td>{{.Response.Sample}}</td><td>{{if .Response.Counts}}{{badge "good" .State}}{{else}}{{badge "muted" .State}}{{end}}</td><td>{{if .Response.Code}}<a href="/r/{{.Response.Code}}">{{.Response.Code}}</a>{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No interviews yet.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

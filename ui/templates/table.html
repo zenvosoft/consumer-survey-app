@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>{{.D.Survey.Title}}: table</h1><a class="button ghost" href="/surveys/{{.D.Survey.ID}}/results">Results</a></div>
+<form method="get" class="filters">{{choose .D.F "row" "Rows" .D.Questions}}{{choose .D.F "col" "Columns" .D.Questions}}<button type="submit">Show</button></form>
+{{if .D.T.Heads}}<div class="table-wrap cross"><table><thead><tr><th>{{.D.T.Row.Text}}</th>{{range .D.T.Heads}}<th class="num">{{.Label}}</th>{{end}}</tr></thead><tbody>{{range .D.T.Lines}}<tr><td>{{.Label}}</td>{{range .Shares}}<td class="num">{{pct .}}</td>{{end}}</tr>{{end}}{{if .D.T.Means}}<tr><td><strong>Mean</strong></td>{{range .D.T.Means}}<td class="num"><strong>{{num .}}</strong></td>{{end}}</tr>{{end}}<tr><td><strong>People (n)</strong></td>{{range .D.T.Heads}}<td class="num"><strong>{{.Count}}</strong>{{if lt .Count $.D.SmallBase}} *{{end}}</td>{{end}}</tr></tbody></table></div><p class="hint">Columns: {{.D.T.Col.Text}} Every column adds up to 100% when only one answer was possible. * fewer than {{.D.SmallBase}} people.</p>
+{{else}}<p class="card empty">{{if .D.F.Get "row"}}Nobody answered both questions yet.{{else}}Choose two questions, for example purchase intent by age.{{end}}</p>{{end}}
+{{end}}

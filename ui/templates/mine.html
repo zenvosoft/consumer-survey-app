@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="ask"><h1>{{.D.Survey.Title}}</h1><section class="card"><p class="prose">{{.D.Survey.Thanks}}</p><p>Keep this code. It is the only way back to your answers:</p><p class="code">{{.D.Code}}</p></section>
+<section class="card"><h2>What is stored</h2><dl class="facts">{{range .D.Rows}}{{if .Given}}<dt>{{.Q.Text}}</dt><dd class="prose">{{.Text}}</dd>{{end}}{{end}}<dt>Contact</dt><dd>{{if .D.Contact}}your name and email, erased after {{.D.Survey.KeepDays}} days{{else}}no name and no email{{end}}</dd></dl></section>
+<form method="post" action="/r/{{.D.Code}}/erase" class="card"><h2>Erase my answers</h2>{{csrf $}}<p>Erases the answers{{if .D.Contact}}, the name and the email{{end}}. This cannot be undone.{{if .D.Survey.Owner}} Copies in backups are the matter of: {{.D.Survey.Owner}}.{{end}}</p><button type="submit" class="danger">Erase now</button></form></div>
+{{end}}

@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Surveys</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/surveys/new">New survey</a>{{end}}</div></div>
+<form method="get" class="filters">{{input .D.F "q" "Search" "search" "placeholder=Title or product"}}{{choose .D.F "state" "State" .D.States}}<button type="submit">Filter</button></form>
+{{template "surveys" .D.Rows}}{{pager .D.Pager}}
+{{end}}

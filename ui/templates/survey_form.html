@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>{{if .D.New}}New survey{{else}}Edit survey{{end}}</h1>
+{{if not .D.Free}}<p class="notice">People have already seen this survey. Only the goal, the last day and the places can change. For anything else, make a copy.</p>{{end}}
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+{{if .D.Free}}<div class="form-grid">{{input .D.F "title" "Title" "text" "required" "maxlength=120"}}{{input .D.F "product" "Product" "text" "required" "maxlength=120"}}</div>{{textarea .D.F "intro" "Welcome text, before the first question" "maxlength=2000" "required"}}{{textarea .D.F "thanks" "Thank-you text" "maxlength=1000" "required"}}{{end}}
+<div class="form-grid">{{input .D.F "goal" "Complete answers wanted (0 = no goal)" "number" "min=0"}}{{input .D.F "until" "Last day (empty = no end)" "date"}}</div>
+{{textarea .D.F "places" "Places where interviewers work, one per line"}}
+{{if .D.Free}}
+<h2>Blind samples</h2>{{textarea .D.F "samples" "One sample per line: the code, then what it is, for example 412 New recipe"}}<p class="hint">Participants and interviewers see only the code. The next interview gets the code with the fewest answers.</p>
+<h2>Public page</h2>{{checkbox .D.F "public" "People can answer on a web page without signing in"}}<div class="form-grid">{{input .D.F "per_hour" "Answers per hour from one internet connection, at most" "number" "min=1" "max=10000" "required"}}</div>{{checkbox .D.F "one_device" "One answer per device (sets a small cookie, and the page says so)"}}
+<h2>Personal data</h2><p class="hint">Without the tick below, no name or address is asked for. Do not ask for them in your own questions either.</p>{{input .D.F "owner" "Who is responsible for the data, with an address (needed for a public page or contacts)" "text" "maxlength=300"}}{{checkbox .D.F "contact" "Ask whether the person agrees to be contacted, with name and email"}}<div class="form-grid">{{input .D.F "purpose" "What the contact is for. People agree to exactly this text" "text" "maxlength=300"}}{{input .D.F "keep_days" "Erase the contact after this many days" "number" "min=1" "max=730" "required"}}</div>
+{{end}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

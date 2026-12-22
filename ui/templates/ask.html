@@ -1,0 +1,19 @@
+{{define "content"}}{{$s := .D.Survey}}{{$m := .D.Mode}}
+<div class="ask"><h1>{{$s.Title}}</h1>
+{{if eq $m "preview"}}<p class="notice">This is a preview. Nothing is saved. <a href="/surveys/{{$s.ID}}">Back to the survey</a></p>{{end}}
+{{if eq $m "interview"}}<div id="waiting" class="notice" hidden><span></span> <button type="button" class="ghost">Send now</button></div>{{end}}
+<p class="prose">{{$s.Intro}}</p>
+{{if eq $m "public"}}<details class="card"><summary>Your data</summary><p>Your answers are stored without your name and without the address of your device. Please do not write names into the answers. At the end you get a code. With it you can see and erase your answers at any time.</p>{{if $s.Contact}}<p>You can leave your name and email at the end if you want. They are kept apart from your answers in our lists and are erased after {{$s.KeepDays}} days.</p>{{end}}{{if $s.OneDevice}}<p>After you answer, one small cookie remembers on this device that you took part. It contains no number that belongs to you.</p>{{end}}<p>Responsible: {{$s.Owner}}</p></details>{{end}}
+<form method="{{if eq $m "preview"}}get{{else}}post{{end}}" data-ask="{{$m}}"{{if eq $m "interview"}} data-user="{{$.User.Username}}" action="/surveys/{{$s.ID}}/interview"{{end}}>{{if ne $m "preview"}}{{csrf $}}{{end}}{{formerror .D.F}}
+<input type="hidden" name="started" value="{{.D.F.Get "started"}}"><input type="hidden" name="seconds" value="">{{if eq $m "interview"}}<input type="hidden" name="ref" value="{{.D.F.Get "ref"}}">{{end}}
+{{if or .D.Samples (and .D.Places (eq $m "interview"))}}<fieldset><legend>Before you start</legend><div class="form-grid">{{if and .D.Places (eq $m "interview")}}{{choose .D.F "place" "Place" .D.Places "required"}}{{end}}{{if .D.Samples}}{{choose .D.F "sample" "Code on the sample" .D.Samples "required"}}{{end}}</div></fieldset>{{end}}
+{{range .D.Items}}{{$i := .}}<fieldset data-q="{{.Name}}"{{if .IfName}} data-if="{{.IfName}}" data-is="{{.IfIs}}"{{end}}{{if .Error}} class="wrong"{{end}}><legend>{{.Q.Pos}}. {{.Q.Text}}{{if .Q.Required}} *{{end}}</legend>
+{{if .Error}}<p class="why">{{.Error}}</p>{{end}}{{if .If}}<p class="hint only">{{.If}}</p>{{end}}{{if .Q.Hint}}<p class="hint">{{.Q.Hint}}</p>{{end}}
+{{if eq .Q.Kind "nps"}}<div class="points">{{range .Choices}}<label class="pick"><input type="radio" name="{{$i.Name}}" value="{{.N}}"{{if .On}} checked{{end}}><span>{{.N}}</span></label>{{end}}</div><p class="ends"><span>Not at all likely</span><span>Extremely likely</span></p>
+{{else if .Choices}}{{range .Choices}}<label class="pick"><input type="{{if eq $i.Q.Kind "multi"}}checkbox{{else}}radio{{end}}" name="{{$i.Name}}" value="{{.N}}"{{if .On}} checked{{end}}><span>{{.Label}}</span></label>{{end}}
+{{else if eq .Q.Kind "number"}}<input name="{{.Name}}" value="{{.Value}}" inputmode="decimal" autocomplete="off" aria-label="{{.Q.Text}}">
+{{else}}<textarea name="{{.Name}}" rows="3" maxlength="2000" aria-label="{{.Q.Text}}">{{.Value}}</textarea>{{end}}</fieldset>{{end}}
+{{if $s.Contact}}<fieldset><legend>May we contact you? (your choice)</legend>{{checkbox .D.F "contact" (print "Yes. You may use my name and email for this: " $s.Purpose)}}<div class="form-grid">{{input .D.F "name" "Name" "text" "maxlength=100" "autocomplete=name"}}{{input .D.F "email" "Email" "text" "maxlength=200" "inputmode=email" "autocomplete=email"}}</div><p class="hint">Name and email are stored only with the tick. They are erased after {{$s.KeepDays}} days, or earlier when you want it.</p></fieldset>{{end}}
+{{if ne $m "preview"}}<button type="submit">{{if eq $m "interview"}}Save interview{{else}}Send my answers{{end}}</button>{{end}} <span class="hint">* please answer</span></form></div>
+<script src="/assets/survey.js" defer></script>
+{{end}}

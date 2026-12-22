@@ -1,0 +1,48 @@
+/* Styles specific to the survey application. */
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice.good{background:var(--good-bg);color:var(--good)}
+.prose{white-space:pre-wrap}
+.address{display:block;padding:.75rem;background:#eef1f4;border-radius:6px;user-select:all;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;letter-spacing:.05em;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:.4rem}
+.row form{margin:0}
+.row button,.row a.button{padding:.3rem .6rem;font-size:.85rem}
+summary{cursor:pointer;font-weight:600}
+details.card>form,details.card>.table-wrap{margin-top:1rem}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:90px}
+.meter span{display:block;height:100%;background:var(--accent)}
+.res{display:grid;grid-template-columns:minmax(120px,240px) 1fr 6.5rem;gap:.25rem .75rem;align-items:center;margin:.3rem 0}
+.res .rail{height:16px;border-radius:4px;background:#eef1f4;overflow:hidden}
+.res .rail span{display:block;height:100%;background:var(--accent)}
+.res .val{text-align:right;font-variant-numeric:tabular-nums;font-size:.92rem}
+.keys{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;margin:0 0 .75rem}
+.keys strong{font-size:1.15rem}
+.ask{max-width:760px;margin:0 auto}
+.ask fieldset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:1rem 1.25rem;margin:0 0 1rem;min-width:0}
+.ask legend{float:left;width:100%;font-weight:600;font-size:1.05rem;margin-bottom:.5rem;padding:0}
+.ask legend+*{clear:both}
+.ask .hint{margin:0 0 .5rem}
+.ask .wrong{border-color:var(--bad)}
+.ask .wrong>.why{color:var(--bad);margin:0 0 .5rem}
+.pick{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;margin:0 0 .4rem;cursor:pointer}
+.pick:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pick input{width:auto;margin:0;flex:none}
+.points{display:flex;gap:.35rem;flex-wrap:wrap}
+.points .pick{flex:1 1 2.6rem;flex-direction:column;gap:.2rem;padding:.5rem .2rem;margin:0}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:.3rem 0 0}
+.cross td.num{white-space:nowrap}
+@media (max-width:500px){
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.hero{padding:2rem .5rem}
+.hero h1{font-size:1.8rem}
+.res{grid-template-columns:1fr 5.5rem}
+.res .name{grid-column:1/-1}
+.table-wrap th:first-child,.table-wrap td:first-child{min-width:9.5rem}
+.ask fieldset{padding:.9rem}
+}
+@media print{
+.side,.top,.filters,.actions{display:none}
+.card{break-inside:avoid}
+}

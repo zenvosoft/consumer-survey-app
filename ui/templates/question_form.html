@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{if .D.New}}New question{{else}}Edit question{{end}}</h1><p><a href="/surveys/{{.D.Survey.ID}}">{{.D.Survey.Title}}</a></p>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+{{input .D.F "text" "Question" "text" "required" "maxlength=500"}}{{input .D.F "hint" "Hint for the person" "text" "maxlength=300"}}{{choose .D.F "kind" "Type" .D.Kinds "required"}}
+{{textarea .D.F "options" "Options for a list, one per line" "rows=6"}}<p class="hint">With one answer from a list you can write after a bar how many complete answers you want, for example <code>18 to 24 years | 50</code>, or <code>| out</code> to end the survey for people outside the target group.</p>
+{{checkbox .D.F "required" "Must be answered"}}
+{{if .D.Earlier}}<h2>Condition</h2><div class="form-grid">{{choose .D.F "if_id" "Ask only after this question" .D.Earlier}}{{input .D.F "if_is" "with one of these answer numbers, for example 1, 2" "text"}}</div><details><summary>Answer numbers</summary>{{range .D.List}}<p><strong>{{.Q.Pos}}. {{.Q.Text}}</strong><br>{{range .Choices}}{{.N}} = {{.Label}}; {{end}}</p>{{end}}</details>{{end}}
+<div class="actions"><button type="submit">Save</button>{{if .D.New}}<button type="submit" name="next" value="1" class="ghost">Save and add another</button>{{end}}<a class="button ghost" href="/surveys/{{.D.Survey.ID}}">Cancel</a></div></form>
+{{end}}

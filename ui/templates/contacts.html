@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Contacts</h1><a class="button ghost" href="/contacts.csv">Export CSV</a></div>
+<p>People who agreed to be contacted. Use each contact only for the purpose in the list. A contact is erased by itself on the day shown.</p>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Name, email, survey" aria-label="Search"><button type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Agreed to</th><th>Survey</th><th>Date</th><th>Erased on</th><th></th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{.Contact.Name}}</td><td>{{.Contact.Email}}</td><td>{{.Contact.Purpose}}</td><td>{{.Survey.Title}}</td><td>{{date .Contact.CreatedAt}}</td><td>{{date .Contact.EraseAt}}</td><td><form method="post" action="/contacts/{{.Contact.ID}}/erase">{{csrf $}}<button type="submit" class="ghost">Erase</button></form></td></tr>{{else}}<tr><td colspan="7" class="empty">No contacts.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}
